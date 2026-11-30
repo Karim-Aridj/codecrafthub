@@ -255,6 +255,25 @@ app.delete('/api/courses/:id', async (req, res, next) => {
   }
 });
 
+app.get('/api/courses/stats', async (req, res, next) => {
+  try {
+    const courses = await readCourses();
+    res.json({
+      success: true,
+      data: {
+        total: courses.length,
+        by_status: {
+          'Not Started': courses.filter(c => c.status === 'Not Started').length,
+          'In Progress': courses.filter(c => c.status === 'In Progress').length,
+          'Completed': courses.filter(c => c.status === 'Completed').length,
+        },
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});   
+
 // ============================================================
 // ERROR HANDLING MIDDLEWARE
 // ============================================================
